@@ -8,9 +8,9 @@ V1 in development.
 ## Features
 - Add and remove employees
 - Employee list saved in the browser
+- Employee availability (set available days)
 
 ## Planned
-- Employee availability
 - Weekly schedule
 - Warnings for double-booking, unavailability and weekly hour limits
 

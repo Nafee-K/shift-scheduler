@@ -25,6 +25,10 @@ function App() {
     setName('')
   }
 
+  function handleRemove(id: string) {
+    setEmployees(employees.filter((employee) => employee.id !== id))
+  }
+
   return (
     <main>
       <h1>Shift Scheduler</h1>
@@ -35,7 +39,12 @@ function App() {
 
       <ul>
         {employees.map((employee) => (
-          <li key={employee.id}>{employee.name}</li>
+          <li key={employee.id}>
+            {employee.name}
+            <button type="button" onClick={() => handleRemove(employee.id)}>
+              Remove
+            </button>
+            </li>
         ))}
       </ul>
     </main>

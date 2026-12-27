@@ -1,7 +1,7 @@
 import { useState, type SyntheticEvent, useEffect } from 'react'
+import { DAYS, DEFAULT_HOURS, type Day, type DayHours, type StoreHours } from './schedule'
+import StoreHoursForm from './StoreHoursForm'
 
-const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'] as const
-type Day = (typeof DAYS)[number]
 
 type Employee = {
   id: string
@@ -20,6 +20,13 @@ function loadEmployees(): Employee[] {
   }))
 }
 
+function loadStoreHours(): StoreHours {
+  const saved = localStorage.getItem('storeHours')
+  if (!saved) return DEFAULT_HOURS
+
+  return JSON.parse(saved) as StoreHours
+}
+
 function App() {
 
   const [employees, setEmployees] = useState<Employee[]>(loadEmployees)
@@ -28,6 +35,11 @@ function App() {
   useEffect(() => {
     localStorage.setItem('employees', JSON.stringify(employees))
   }, [employees])
+
+  const [storeHours, setStoreHours] = useState<StoreHours>(loadStoreHours)
+  useEffect(() => {
+    localStorage.setItem('storeHours', JSON.stringify(storeHours))
+  }, [storeHours])
 
   function handleSubmit(e: SyntheticEvent) {
     e.preventDefault()
@@ -53,18 +65,22 @@ function App() {
     setEmployees(employees.map((employee) => {
       if (employee.id !== id) return employee
 
-      //
       const newDays = employee.availability.includes(day)
         ? employee.availability.filter((newDay) => newDay !== day)
         : [...employee.availability, day]
 
-    return {...employee, availability: newDays}
+      return { ...employee, availability: newDays }
     }))
+  }
+
+  function handleHoursChange(day: Day, dayHours: DayHours) {
+    setStoreHours({ ...storeHours, [day]: dayHours })
   }
 
   return (
     <main>
       <h1>Shift Scheduler</h1>
+      <StoreHoursForm hours={storeHours} onChange={handleHoursChange} />
       <form onSubmit={handleSubmit}>
         <input value={name} onChange={(e) => setName(e.target.value)}
           aria-label="Employee name" placeholder="Employee name" />

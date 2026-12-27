@@ -7,8 +7,9 @@ V1 in development.
 
 ## Features
 - Add and remove employees
-- Employee list saved in the browser
-- Employee availability (set available days)
+- Set each employee's available days
+- Set store hours
+- Data saved in the browser
 
 ## Planned
 - Weekly schedule
